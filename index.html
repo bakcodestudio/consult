@@ -4,7 +4,7 @@
 <body><div class="w" id="w"><div class="s"></div><div>페이지를 여는 중입니다…</div></div>
 <script>
 (function(){
-  var U = "https://script.google.com/macros/s/AKfycbww2GkQqkUZQ-FCw8uA8Y7PL3rBJtEBu5fWcjqmPaIaJsTb5Nvrl6GRncEcbfUqgfYC/exec", K = "https://pf.kakao.com/_xiULDX";
+  var U = "https://script.google.com/macros/s/AKfycbyDCSvcJqufkIMwjCBhoM0nYKrmos7hvusDITx82opyANldq56IRAnsT4aLaUZGnWYZcQ/exec", K = "https://pf.kakao.com/_xiULDX";
   function call(fn, arg){ return fetch(U, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'call', fn: fn, arg: arg }) }).then(function(r){ return r.json(); }).then(function(j){ if (!j.ok) throw new Error('call'); return j.result; }); }
   function runner(ok, bad){
     var o = { withSuccessHandler: function(f){ return runner(f, bad); }, withFailureHandler: function(f){ return runner(ok, f); } };
