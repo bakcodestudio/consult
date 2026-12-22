@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박코드 · 상담 신청</title><meta name="description" content="인스타그램, 유튜브, 블로그 운영부터 홈페이지·프로그램 제작까지 필요한 것만 골라 맡기세요. 사장님은 본업에 집중하시고, 온라인 채널은 박코드가 함께 챙기겠습니다."><meta property="og:type" content="website"><meta property="og:title" content="박코드 · 상담 신청"><meta property="og:description" content="인스타그램, 유튜브, 블로그 운영부터 홈페이지·프로그램 제작까지 필요한 것만 골라 맡기세요. 사장님은 본업에 집중하시고, 온라인 채널은 박코드가 함께 챙기겠습니다.">
+<style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;color:#333;background:#fff}.w{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;line-height:1.7}.s{width:34px;height:34px;border:3px solid #e5e7eb;border-top-color:#555;border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}a,button{font:inherit;font-weight:700;padding:13px 22px;border-radius:12px;border:0;background:#111;color:#fff;text-decoration:none;cursor:pointer}</style></head>
+<body><div class="w" id="w"><div class="s"></div><div>페이지를 여는 중입니다…</div></div>
+<script>
+(function(){
+  var U = "https://script.google.com/macros/s/AKfycbww2GkQqkUZQ-FCw8uA8Y7PL3rBJtEBu5fWcjqmPaIaJsTb5Nvrl6GRncEcbfUqgfYC/exec", K = "https://pf.kakao.com/_xiULDX";
+  function call(fn, arg){ return fetch(U, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'call', fn: fn, arg: arg }) }).then(function(r){ return r.json(); }).then(function(j){ if (!j.ok) throw new Error('call'); return j.result; }); }
+  function runner(ok, bad){
+    var o = { withSuccessHandler: function(f){ return runner(f, bad); }, withFailureHandler: function(f){ return runner(ok, f); } };
+    ['getSlots','submit','submitSign','submitAsk','getChat','submitBook','submitConfirm','submitReview'].forEach(function(n){ o[n] = function(d){ call(n, d).then(function(r){ if (ok) ok(r); }, function(e){ if (bad) bad(e); }); }; });
+    return o;
+  }
+  function fail(){ document.getElementById('w').innerHTML = '<div>페이지를 불러오지 못했습니다.<br>잠시 후 다시 시도해 주세요.</div><button onclick="location.reload()">다시 열기</button>' + (K ? '<a style="background:#fee500;color:#191600" href="' + K + '">카카오톡으로 문의</a>' : ''); }
+  function load(left){
+    var q = location.search.slice(1).replace(/(^|&)(action|key)=[^&]*/g, '');
+    fetch(U + '?action=page' + (q ? '&' + q : ''), { credentials: 'omit' }).then(function(r){ return r.json(); }).then(function(j){
+      if (!j.ok || !j.page) throw new Error('page');
+      window.google = { script: { run: runner() } };
+      document.open(); document.write(j.page.html); document.close(); document.title = j.page.title;
+    }).catch(function(){ if (left > 0) setTimeout(function(){ load(left - 1); }, 1500); else fail(); });
+  }
+  load(2);
+})();
+</script></body></html>
