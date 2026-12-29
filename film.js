@@ -104,13 +104,15 @@
   window.bakFilmStart = function(){
     var D = document, mq = window.matchMedia('(max-width:860px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var all = function(q){ return Array.prototype.slice.call(D.querySelectorAll(q)); }, go = function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
+    // 멈춘 영상이 뒤에서 계속 내려받으면 다음 영상이 안 열리므로 끊어 준다
+    var drop = function(v){ v.pause(); if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); } };
     var bg = D.getElementById('cvid'), box = D.getElementById('fbox');
     if (bg) {
       bg.muted = true;
       if (!calm) { bg.src = CINE.loop; go(bg); }
       var fv = box.querySelector('video'), play = D.getElementById('cplay');
-      var close = function(){ fv.pause(); box.classList.remove('on'); D.documentElement.style.overflow = ''; if (!calm) go(bg); play.focus(); };
-      play.addEventListener('click', function(){ all('.fv video').forEach(function(v){ v.pause(); }); if (!fv.src) fv.src = CINE.full; fv.currentTime = 0; box.classList.add('on'); D.documentElement.style.overflow = 'hidden'; bg.pause(); go(fv); box.querySelector('button').focus(); });
+      var close = function(){ drop(fv); box.classList.remove('on'); D.documentElement.style.overflow = ''; if (!calm) go(bg); play.focus(); };
+      play.addEventListener('click', function(){ all('.fv video').forEach(function(v){ drop(v); v.controls = false; v.parentNode.classList.remove('on'); }); fv.src = CINE.full; box.classList.add('on'); D.documentElement.style.overflow = 'hidden'; bg.pause(); go(fv); box.querySelector('button').focus(); });
       box.querySelector('button').addEventListener('click', close);
       box.addEventListener('click', function(e){ if (e.target === box) close(); });
       D.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('on')) close(); });
