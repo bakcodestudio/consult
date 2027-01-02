@@ -26,7 +26,7 @@
     { id: 5, n: 2, who: '문선혜', role: '지점장', org: '인천드림센터', url: 'https://blog.naver.com/reomam' },
     { id: 6, n: 1, who: '장지희', role: '대표', org: '엘뤼프 미라클웨이 엘스타', url: 'https://blog.naver.com/tpen' },
     { id: 7, n: 2, who: '이조화', role: '지점장', org: '삼성화재금융서비스', url: 'https://blog.naver.com/tfirst26' },
-    { id: 8, n: 2, who: '허요한', role: '지점장', org: '인카금융서비스', url: 'https://blog.naver.com/heoyo1' }
+    { id: 8, n: 2, who: '허요한', role: '지점장', org: '송파본부', url: 'https://blog.naver.com/heoyo1' }
   ];
   var A = '#62d0ea';
   var css = '<style>'
